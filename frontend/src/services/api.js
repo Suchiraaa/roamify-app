@@ -48,7 +48,7 @@ export async function checkBackendHealth(customApiKey = "") {
     const res = await fetch(`${BACKEND_URL}/api/health`, {
       headers,
       credentials: "include",
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) throw new Error("Health check failed");
     return await res.json();
